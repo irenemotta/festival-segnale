@@ -4,24 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Programma — Segnale</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
-  
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html">Festival Segnale<span>Festival di design</span></a>
-      <nav aria-label="Navigazione principale">
-  <a href="index.html">Home</a>
-  <a href="programma.html" aria-current="page">Programma</a>
-  <a href="info.html">Info e luoghi</a>
-</nav>
+      <a class="brand" href="index.html">
+        Festival Segnale<span>Festival di design</span>
+      </a>
 
+      <nav aria-label="Navigazione principale">
+        <a href="index.html">Home</a>
+        <a href="programma.html" aria-current="page">Programma</a>
+        <a href="info.html">Info e luoghi</a>
+      </nav>
     </div>
   </header>
 
@@ -30,74 +36,136 @@
       <p class="eyebrow">12–13 giugno · Torino · Festival immaginario</p>
       <h1 id="titolo-programma">Il programma</h1>
       <p class="lead">Incontri, laboratori e mostre: scegli da dove cominciare.</p>
-      <p class="reading-text">Il venerdì esploriamo lettere, materiali e immagini. Il sabato incontriamo oggetti, mappe e progetti condivisi. Scopri gli appuntamenti e i luoghi del festival.</p>
+      <p class="reading-text">
+        Il venerdì esploriamo lettere, materiali e immagini. Il sabato incontriamo
+        oggetti, mappe e progetti condivisi. Scopri gli appuntamenti e i luoghi
+        del festival.
+      </p>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-eventi">
       <h2 id="titolo-eventi">Gli appuntamenti</h2>
-      <div class="event-grid">
-        <article class="event-card">
-          <img src="assets/lettere-in-movimento.svg" alt="Lettere geometriche disposte su una griglia" width="900" height="600">
-          <div class="event-body">
-            <p class="event-meta">Venerdì 12 giugno · 10:00 · Incontro</p>
-            <h3>Lettere in movimento</h3>
-            <p>Come cambia un messaggio quando cambiano le lettere? Un incontro su tipografia, ritmo e comunicazione visiva.</p>
-            <p class="event-place"><strong>Sede:</strong> Officina Nord</p>
-          </div>
-        </article>
-        <article class="event-card">
-          <img src="assets/materia-seconda.svg" alt="Forme sovrapposte che richiamano campioni di materiali" width="900" height="600">
-          <div class="event-body">
-            <p class="event-meta">Venerdì 12 giugno · 14:00 · Laboratorio</p>
-            <h3>Materia seconda</h3>
-            <p>Un laboratorio per osservare materiali di recupero e immaginare nuovi utilizzi attraverso piccoli esperimenti.</p>
-            <p class="event-place"><strong>Sede:</strong> Spazio Forma</p>
-          </div>
-        </article>
-        <article class="event-card">
-  <img src="assets/citta-manifesto.svg" alt="Rettangoli colorati compongono una città astratta." width="900" height="600">
-  <div class="event-body">
-    <p class="event-meta">Venerdì 12 giugno · 17:00 · Mostra</p>
-    <h3>La città in un manifesto</h3>
-    <p>Una raccolta di manifesti immaginari racconta quartieri, incontri e abitudini della città attraverso forme e colori.</p>
-    <p class="event-place"><strong>Sede:</strong> Cortile Comune</p>
-  </div>
-</article>
 
-<article class="event-card">
-  <img src="assets/oggetti-dialogo.svg" alt="Due forme geometriche si fronteggiano sopra una linea comune." width="900" height="600">
-  <div class="event-body">
-    <p class="event-meta">Sabato 13 giugno · 10:00 · Incontro</p>
-    <h3>Oggetti in dialogo</h3>
-    <p>Designer e artigiani discutono come nascono gli oggetti quotidiani, tra funzione, cura dei dettagli e possibilità di riparazione.</p>
-    <p class="event-place"><strong>Sede:</strong> Officina Nord</p>
-  </div>
-</article>
+      <p id="eventi-stato" role="status" aria-live="polite">
+        Caricamento degli eventi…
+      </p>
 
-<article class="event-card">
-  <img src="assets/mappe-abitare.svg" alt="Un percorso collega tre punti su una mappa geometrica." width="900" height="600">
-  <div class="event-body">
-    <p class="event-meta">Sabato 13 giugno · 14:00 · Laboratorio</p>
-    <h3>Mappe da abitare</h3>
-    <p>Disegniamo una mappa fatta di percorsi, punti di incontro e luoghi da riscoprire, partendo dall'esperienza di chi li attraversa.</p>
-    <p class="event-place"><strong>Sede:</strong> Spazio Forma</p>
-  </div>
-</article>
-
-<article class="event-card">
-  <img src="assets/progettare-insieme.svg" alt="Moduli di colori diversi si incastrano in una composizione comune." width="900" height="600">
-  <div class="event-body">
-    <p class="event-meta">Sabato 13 giugno · 17:00 · Mostra</p>
-    <h3>Progettare insieme</h3>
-    <p>Una selezione di progetti collettivi mostra come idee diverse possano diventare un risultato condiviso.</p>
-    <p class="event-place"><strong>Sede:</strong> Cortile Comune</p>
-  </div>
-</article>
-
-      </div>
+      <div class="event-grid" id="event-grid"></div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Segnale · Progetto didattico · Festival immaginario</p>
+    </div>
+  </footer>
+
+  <script>
+    const griglia = document.querySelector("#event-grid");
+    const stato = document.querySelector("#eventi-stato");
+
+    function creaElemento(tag, testo, classe) {
+      const elemento = document.createElement(tag);
+
+      if (classe) {
+        elemento.className = classe;
+      }
+
+      if (testo !== undefined) {
+        elemento.textContent = testo;
+      }
+
+      return elemento;
+    }
+
+    function formattaData(data) {
+      const [anno, mese, giorno] = data.split("-").map(Number);
+      const dataLocale = new Date(Date.UTC(anno, mese - 1, giorno));
+
+      const formattata = new Intl.DateTimeFormat("it-IT", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: "UTC"
+      }).format(dataLocale);
+
+      return formattata.charAt(0).toLocaleUpperCase("it-IT") +
+        formattata.slice(1);
+    }
+
+    function creaScheda(evento, sediPerId) {
+      const scheda = creaElemento("article", undefined, "event-card");
+
+      const immagine = document.createElement("img");
+      immagine.src = evento.immagine;
+      immagine.alt = evento.immagine_alt;
+
+      const corpo = creaElemento("div", undefined, "event-body");
+      const dataEvento =
+        `${formattaData(evento.data)} · ${evento.orario} · ${evento.categoria}`;
+
+      const meta = creaElemento("p", dataEvento, "event-meta");
+      const titolo = creaElemento("h3", evento.titolo);
+      const descrizione = creaElemento("p", evento.descrizione);
+
+      const sede = sediPerId.get(String(evento.sede_id));
+      const luogo = creaElemento("p", undefined, "event-place");
+      const etichettaSede = creaElemento("strong", "Sede:");
+
+      luogo.append(
+        etichettaSede,
+        document.createTextNode(` ${sede?.nome ?? "Sede da definire"}`)
+      );
+
+      corpo.append(meta, titolo, descrizione, luogo);
+      scheda.append(immagine, corpo);
+
+      return scheda;
+    }
+
+    async function caricaEventi() {
+      try {
+        const [rispostaEventi, rispostaSedi] = await Promise.all([
+          fetch("dati/eventi.json"),
+          fetch("dati/sedi.json")
+        ]);
+
+        if (!rispostaEventi.ok || !rispostaSedi.ok) {
+          throw new Error("Non è stato possibile leggere i file dei dati.");
+        }
+
+        const [eventi, sedi] = await Promise.all([
+          rispostaEventi.json(),
+          rispostaSedi.json()
+        ]);
+
+        if (!Array.isArray(eventi) || !Array.isArray(sedi)) {
+          throw new Error("Il formato dei dati non è valido.");
+        }
+
+        if (eventi.length === 0) {
+          stato.textContent = "Al momento non ci sono eventi da mostrare.";
+          return;
+        }
+
+        const sediPerId = new Map(
+          sedi.map((sede) => [String(sede.id), sede])
+        );
+
+        const schede = eventi.map((evento) =>
+          creaScheda(evento, sediPerId)
+        );
+
+        griglia.replaceChildren(...schede);
+        stato.textContent = "";
+      } catch (errore) {
+        console.error("Errore nel caricamento del programma:", errore);
+        stato.textContent =
+          "Non è stato possibile caricare gli eventi. Riprova più tardi.";
+      }
+    }
+
+    caricaEventi();
+  </script>
 </body>
 </html>

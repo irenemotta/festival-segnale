@@ -1,24 +1,18 @@
-/* Stile iniziale: tipografia, colori e variabili CSS sono già predisposti.
-   Lavoreremo su collegamenti, CSS condiviso e disposizione delle schede. */
-
-/* Scelte comuni: ogni regola usa var() per richiamarne il valore. */
+/* Variabili e impostazioni comuni */
 :root {
-  --colore-primario: #4583BB;
---colore-primario-scuro: #23465c;
+  --colore-primario: #4583bb;
+  --colore-primario-scuro: #23465c;
   --colore-sfondo: #ffffff;
   --colore-testo: #202923;
   --font-testo: "Trebuchet MS", Arial, sans-serif;
---font-titoli: "Palatino Linotype", "Book Antiqua", Palatino, serif;
-h1 {
-  font-family: "Bagel Fat One", sans-serif;
-}
-
+  --font-titoli: "Palatino Linotype", "Book Antiqua", Palatino, serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* Stili di base */
 body {
   margin: 0;
   background: var(--colore-sfondo);
@@ -28,6 +22,13 @@ body {
   line-height: 1.6;
 }
 
+.container {
+  width: 92%;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+/* Collegamenti */
 a {
   color: var(--colore-primario);
 }
@@ -41,24 +42,20 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.container {
-  width: 92%;
-  max-width: 68rem;
-  margin: 0 auto;
-}
-
+/* Intestazione e navigazione */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #E2622E;
   padding: 1.25rem 0;
-  border-bottom: 0px solid var(--colore-testo);
+  border-bottom: 0 solid var(--colore-testo);
+  background: #e2622e;
 }
 
 .brand {
   display: inline-block;
-  color: var(--colore-testo);
+  color: #f7efe9;
+  font-family: "Bagel Fat One", cursive;
   font-size: 4.75rem;
   font-weight: bold;
   line-height: 1.2;
@@ -68,27 +65,32 @@ a:focus-visible {
 .brand span {
   display: block;
   margin-top: 1.25rem;
+  font-family: var(--font-testo);
   font-size: 1.2rem;
   font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 nav {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
   margin-top: 1rem;
 }
 
 nav a {
-  display: block;
+  display: inline-block;
   padding: 0.5rem 0;
-  color: #ffffff
+  color: #ffffff;
 }
 
 nav a[aria-current="page"] {
   font-weight: bold;
 }
 
+/* Introduzione e tipografia */
 .intro {
   padding: 2rem 0 1rem;
 }
@@ -110,6 +112,7 @@ h3 {
 h1 {
   max-width: 18ch;
   margin: 0.75rem 0 1.25rem;
+  font-family: "Bagel Fat One", sans-serif;
   font-size: 2.5rem;
 }
 
@@ -131,6 +134,7 @@ h3 {
   max-width: 65ch;
 }
 
+/* Pulsante */
 .button-link {
   display: inline-block;
   margin-top: 1rem;
@@ -147,6 +151,7 @@ h3 {
   color: #ffffff;
 }
 
+/* Sezioni e immagini */
 .content-section {
   margin: 2rem 0 3rem;
 }
@@ -160,6 +165,7 @@ h3 {
   border-radius: 0.75rem;
 }
 
+/* Elenchi delle sedi */
 .venues {
   padding-left: 1.25rem;
 }
@@ -168,7 +174,26 @@ h3 {
   margin-bottom: 0.5rem;
 }
 
-/* Qui inseriremo la regola .event-grid durante la demo. */
+.sedi-elenco {
+  max-width: 54rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.sedi-elenco li {
+  margin-bottom: 1.25rem;
+}
+
+.sedi-elenco address {
+  font-style: normal;
+}
+
+/* Schede degli eventi */
+.event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
 
 .event-card {
   margin-bottom: 1.5rem;
@@ -176,23 +201,6 @@ h3 {
   border: 1px solid #b7c0b7;
   border-radius: 0.75rem;
   background: #ffffff;
-}
-.event-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-}
-
-@media (min-width: 600px) {
-  .event-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .event-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .event-card img {
@@ -216,32 +224,15 @@ h3 {
   font-size: 0.875rem;
 }
 
-.site-footer {
-  padding: 1.25rem 0;
-  border-top: 1px solid #b7c0b7;
-  color: #46564b;
-  font-size: 0.875rem;
-}
-
-.skip-link {
-  position: absolute;
-  top: -6rem;
-  left: 1rem;
-  padding: 0.75rem 1rem;
-  background: #ffffff;
-  color: var(--colore-testo);
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
+/* Carosello dei luoghi */
 .luoghi-swiper {
   --swiper-theme-color: var(--colore-primario);
+
   max-width: 54rem;
   margin-top: 1.5rem;
+  border: 1px solid #b7c0b7;
   border-radius: 0.75rem;
   background: #ffffff;
-  border: 1px solid #b7c0b7;
 }
 
 .luoghi-swiper .swiper-slide {
@@ -261,6 +252,13 @@ h3 {
 .luoghi-swiper figcaption span {
   display: block;
 }
+
+.luoghi-swiper button:focus-visible {
+  outline: 3px solid var(--colore-testo);
+  outline-offset: 4px;
+}
+
+/* Mappa */
 .mappa-umap {
   display: block;
   width: 100%;
@@ -270,58 +268,110 @@ h3 {
   border-radius: 0.75rem;
 }
 
-.sedi-elenco {
-  max-width: 54rem;
-  padding-left: 0;
-  list-style: none;
+/* Piè di pagina */
+.site-footer {
+  padding: 1.25rem 0;
+  border-top: 1px solid #b7c0b7;
+  color: #46564b;
+  font-size: 0.875rem;
 }
 
-.sedi-elenco li {
-  margin-bottom: 1.25rem;
+/* Collegamento per saltare al contenuto */
+.skip-link {
+  position: absolute;
+  top: -6rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  color: var(--colore-testo);
 }
 
-.sedi-elenco address {
-  font-style: normal;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.luoghi-swiper button:focus-visible {
-  outline: 3px solid var(--colore-testo);
-  outline-offset: 4px;
-}
-.brand {
-  font-family: "Bagel Fat One", cursive;
-  color: #F7EFE9;
-}
-
-.brand span {
-  display: block;
-  font-family: var(--font-testo);
-  font-weight: normal;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-
-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-top: 1rem;
-}
-
-nav a {
-  display: block;
-  padding: 0.5rem 0;
-}
-
+/* Adattamento alle dimensioni dello schermo */
 @media (min-width: 600px) {
   nav {
-    flex-direction: row;
     gap: 1.5rem;
   }
 
   nav a {
-    display: inline-block;
     padding: 0.25rem 0;
+  }
+
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Sezione meteo */
+.meteo-section {
+  max-width: 54rem;
+  padding: 1.5rem;
+  border: 1px solid #e7cabb;
+  border-left: 6px solid #e2622e;
+  border-radius: 0.75rem;
+  background: #fbf4ef;
+}
+
+.meteo-section h2 {
+  margin-top: 0;
+  color: var(--colore-primario-scuro);
+}
+
+.meteo-section #meteo-stato {
+  margin: 1rem 0;
+  color: #46564b;
+}
+
+.meteo-section #meteo-dati {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.meteo-section #meteo-dati[hidden] {
+  display: none;
+}
+
+.meteo-section #meteo-dati p {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #eaded5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.meteo-section #meteo-temperatura,
+.meteo-section #meteo-vento {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--colore-primario-scuro);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.meteo-section #meteo-ora {
+  color: var(--colore-testo);
+}
+
+.meteo-section .reading-text {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .meteo-section {
+    padding: 1rem;
+  }
+
+  .meteo-section #meteo-dati {
+    grid-template-columns: 1fr;
   }
 }
