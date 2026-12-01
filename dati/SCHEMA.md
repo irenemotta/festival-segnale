@@ -1,46 +1,66 @@
 # Scheda dati del festival Segnale
 
+## Fonte dei dati
+
+I dati di eventi e sedi sono conservati in un foglio Google pubblicato sul web
+in formato CSV. La pagina `programma.html` legge le schede `eventi` e `sedi`
+dal foglio; non legge i file JSON della repository. I JSON possono restare
+nella cartella `dati/` come copia.
+
+Chi cura il sito aggiorna eventi e sedi modificando le rispettive schede del
+foglio. Le modifiche non richiedono di cambiare il codice o fare un commit.
+I dati pubblicati sono leggibili da chiunque abbia i relativi indirizzi CSV.
+
+Nel CSV tutti i valori vengono letti come testo, inclusi gli identificativi
+`id` e `sede_id`. Per date e orari si usano i formati `AAAA-MM-GG` e `HH:MM`.
+
 ## Entità: Evento
 
-| Campo | Tipo | Esempio |
-|---|---|---|
-| `id` | numero intero | `1` |
-| `titolo` | testo | `"Lettere in movimento"` |
-| `data` | data in formato `AAAA-MM-GG` | `"2026-06-12"` |
-| `orario` | ora in formato `HH:MM` | `"10:00"` |
-| `categoria` | testo | `"Incontro"` |
-| `descrizione` | testo | `"Come cambia un messaggio quando cambiano le lettere? Un incontro su tipografia, ritmo e comunicazione visiva."` |
-| `immagine` | percorso di un file | `"assets/lettere-in-movimento.svg"` |
-| `immagine_alt` | testo alternativo | `"Lettere geometriche disposte su una griglia"` |
-| `sede_id` | numero intero | `1` |
+La scheda `eventi` ha queste colonne, con i nomi riportati nella prima riga:
 
-**Chiave primaria:** `id`, numerico, univoco nell’entità e stabile.
+| Campo | Tipo logico | Esempio |
+|---|---|---|
+| `id` | identificativo intero, letto dal CSV come testo | `1` |
+| `titolo` | testo | `Lettere in movimento` |
+| `data` | data in formato `AAAA-MM-GG` | `2026-06-12` |
+| `orario` | ora in formato `HH:MM` | `10:00` |
+| `categoria` | testo | `Incontro` |
+| `descrizione` | testo | `Come cambia un messaggio quando cambiano le lettere? Un incontro su tipografia, ritmo e comunicazione visiva.` |
+| `immagine` | percorso di un file | `assets/lettere-in-movimento.svg` |
+| `immagine_alt` | testo alternativo | `Lettere geometriche disposte su una griglia` |
+| `sede_id` | identificativo della sede, letto dal CSV come testo | `1` |
+
+**Chiave primaria:** `id`, univoco e stabile.
 
 ## Entità: Sede
 
-| Campo | Tipo | Esempio |
-|---|---|---|
-| `id` | numero intero | `1` |
-| `nome` | testo | `"Officina Nord — Sede di Mirafiori"` |
-| `indirizzo` | testo | `"Corso Luigi Settembrini 178, Torino"` |
+La scheda `sedi` ha queste colonne, con i nomi riportati nella prima riga:
 
-**Chiave primaria:** `id`, numerico, univoco nell’entità e stabile.
+| Campo | Tipo logico | Esempio |
+|---|---|---|
+| `id` | identificativo intero, letto dal CSV come testo | `1` |
+| `nome` | testo | `Spazio Forma — Sede centrale` |
+| `indirizzo` | testo | `Corso Duca degli Abruzzi 24, Torino` |
+
+**Chiave primaria:** `id`, univoco e stabile.
 
 ## Relazione
 
-Una sede può ospitare più eventi; ogni evento si svolge in una sola sede. Il campo `Evento.sede_id` fa riferimento a `Sede.id`.
+Una sede può ospitare più eventi; ogni evento si svolge in una sola sede.
+Il campo `Evento.sede_id` fa riferimento a `Sede.id`.
+
+Se un evento fa riferimento a un `sede_id` che non esiste nella scheda `sedi`,
+il programma mostra «Sede da definire».
 
 ## Quantità
 
-I dati comprendono sei eventi e tre sedi.
+I dati attualmente previsti comprendono sei eventi e tre sedi.
 
-## Aggiornamento dei dati
+## Contenuto del sito
 
-Chi cura il sito aggiorna i dati modificando i file JSON nella repository e pubblica le modifiche insieme al sito.
-
-## Contenuto della pagina
-
-La pagina del programma mostra i sei eventi con titolo, data, orario, categoria, descrizione, immagine e sede. La pagina delle informazioni mostra le tre sedi con nome, indirizzo e indicazioni.
+La pagina del programma mostra gli eventi con titolo, data, orario, categoria,
+descrizione, immagine e sede. La pagina delle informazioni mostra le sedi con
+nome e indirizzo.
 
 ## Schema Evento–Sede
 
@@ -48,18 +68,18 @@ La pagina del programma mostra i sei eventi con titolo, data, orario, categoria,
 erDiagram
     SEDE ||--o{ EVENTO : ospita
     SEDE {
-        int id PK
+        string id PK
         string nome
         string indirizzo
     }
     EVENTO {
-        int id PK
+        string id PK
         string titolo
-        date data
+        string data
         string orario
         string categoria
         string descrizione
         string immagine
         string immagine\_alt
-        int sede\_id FK
+        string sede\_id FK
     }

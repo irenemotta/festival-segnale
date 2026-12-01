@@ -60,7 +60,11 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script>
+    const URL_EVENTI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRb3BUxBuaaLnYZBCK2DaSmtDQebdY8IL9TKCxstzv8uEFE8jw3KGGz_Ocz3ItfwTahbtdgZtwt_hOf/pub?gid=1157165226&single=true&output=csv";
+    const URL_SEDI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRb3BUxBuaaLnYZBCK2DaSmtDQebdY8IL9TKCxstzv8uEFE8jw3KGGz_Ocz3ItfwTahbtdgZtwt_hOf/pub?gid=1630767749&single=true&output=csv";
+
     const griglia = document.querySelector("#event-grid");
     const stato = document.querySelector("#eventi-stato");
 
@@ -76,6 +80,28 @@
       }
 
       return elemento;
+    }
+
+    function leggiCsv(url) {
+      return new Promise((resolve, reject) => {
+        Papa.parse(url, {
+          download: true,
+          header: true,
+          dynamicTyping: false,
+          skipEmptyLines: true,
+          complete(risultato) {
+            if (risultato.errors.length > 0) {
+              reject(new Error("Non è stato possibile leggere un CSV valido."));
+              return;
+            }
+
+            resolve(risultato.data);
+          },
+          error(errore) {
+            reject(errore);
+          }
+        });
+      });
     }
 
     function formattaData(data) {
@@ -125,18 +151,9 @@
 
     async function caricaEventi() {
       try {
-        const [rispostaEventi, rispostaSedi] = await Promise.all([
-          fetch("dati/eventi.json"),
-          fetch("dati/sedi.json")
-        ]);
-
-        if (!rispostaEventi.ok || !rispostaSedi.ok) {
-          throw new Error("Non è stato possibile leggere i file dei dati.");
-        }
-
         const [eventi, sedi] = await Promise.all([
-          rispostaEventi.json(),
-          rispostaSedi.json()
+          leggiCsv(URL_EVENTI),
+          leggiCsv(URL_SEDI)
         ]);
 
         if (!Array.isArray(eventi) || !Array.isArray(sedi)) {
