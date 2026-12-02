@@ -9,6 +9,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
 </head>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+<script>
+const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRb3BUxBuaaLnYZBCK2DaSmtDQebdY8IL9TKCxstzv8uEFE8jw3KGGz_Ocz3ItfwTahbtdgZtwt_hOf/pub?gid=1436482186&single=true&output=csv";
+
+Papa.parse(csvUrl, {
+  download: true,
+  skipEmptyLines: true,
+
+  complete: ({ data }) => {
+    const lista = document.querySelector("#notizie-lista");
+    const messaggio = document.querySelector("#notizie-messaggio");
+
+    // Salta la prima riga, che contiene titolo, link e data.
+    const notizie = data.slice(1, 6);
+
+    for (const rigaCsv of notizie) {
+      const [titoloTesto, link, dataTesto] = rigaCsv;
+
+      if (!titoloTesto || !link) continue;
+
+      const riga = document.createElement("li");
+      const titolo = document.createElement("a");
+
+      titolo.href = link;
+      titolo.textContent = titoloTesto;
+      titolo.target = "_blank";
+      titolo.rel = "noopener noreferrer";
+
+      const dataNotizia = new Date(dataTesto);
+      const dataItaliana = Number.isNaN(dataNotizia.getTime())
+        ? dataTesto
+        : new Intl.DateTimeFormat("it-IT", { dateStyle: "long" }).format(dataNotizia);
+
+      riga.className = "notizia-item";
+titolo.className = "notizia-titolo";
+
+const dataElemento = document.createElement("time");
+dataElemento.className = "notizia-data";
+dataElemento.textContent = dataItaliana;
+
+riga.append(titolo, dataElemento);
+
+      lista.appendChild(riga);
+    }
+
+    if (!lista.hasChildNodes()) {
+      messaggio.textContent = "Non è stato possibile leggere le notizie dal CSV.";
+    }
+  },
+
+  error: () => {
+    document.querySelector("#notizie-messaggio").textContent =
+      "Non è stato possibile caricare le notizie.";
+  }
+});
+</script>
+
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <header class="site-header">
@@ -58,6 +116,14 @@
       </ul>
       <p class="reading-text">Festival, sedi ed eventi sono inventati per questa esercitazione. Non rappresentano un evento reale.</p>
     </section>
+
+    <section class="content-section notizie-section">
+  <h2>Notizie da Torino</h2>
+  <ul id="notizie-lista"></ul>
+  <p id="notizie-messaggio" role="status"></p>
+  <small>Notizie dal feed RSS di ANSA Piemonte. I contenuti appartengono ad ANSA.</small>
+</section>
+
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>

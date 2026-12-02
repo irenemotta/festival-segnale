@@ -375,3 +375,59 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+/* Notizie da Torino */
+.notizie-section {
+  max-width: 54rem;
+  padding: 1.5rem;
+  border: 1px solid #e7cabb;
+  border-left: 6px solid #e2622e;
+  border-radius: 0.75rem;
+  background: #fbf4ef;
+}
+
+.notizie-section h2 {
+  margin: 0 0 1rem;
+  color: var(--colore-primario-scuro);
+}
+
+#notizie-lista {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#notizie-lista .notizia-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #eaded5;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+#notizie-lista .notizia-titolo {
+  color: var(--colore-primario-scuro);
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+#notizie-lista .notizia-titolo:hover {
+  color: #e2622e;
+  text-decoration: underline;
+}
+
+#notizie-lista .notizia-data {
+  color: #657168;
+  font-size: 0.85rem;
+}
+
+.notizie-section small {
+  display: block;
+  margin-top: 1rem;
+  color: #657168;
+}
