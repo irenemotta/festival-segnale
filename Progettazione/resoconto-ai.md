@@ -8,7 +8,7 @@ Ho chiesto un miglioramento grafico per il meteo, coerente con lo stile del sito
 
 La difficoltà principale è stata capire dove aggiungere il codice; l’AI ha indicato la riga esatta da modificare.
 
-## Sessione 1 — Lettura dei dati dal foglio Google
+## Sessione 2 — Lettura dei dati dal foglio Google
 
 Ho chiesto assistenza all’AI per convertire i dati di `eventi.json` e
 `sedi.json` in CSV, mantenendo i nomi dei campi e controllando che i dati
@@ -39,3 +39,16 @@ valori, compresi gli identificativi, sono letti come testo.
 - [ ] Ho pubblicato il sito e verificato il Programma nella versione pubblica.
 
 La sezione facoltativa «Notizie da Torino» non è stata realizzata.
+
+## Sessione 3
+
+### Obiettivo
+Completare e rifinire la migrazione delle pagine “Programma” e “Info e luoghi” a Supabase.
+
+### Attività
+- Verificato il funzionamento della pagina “Info e luoghi” dopo la migrazione a Supabase.
+- Rifinito l’aspetto delle schede delle sedi con CSS coerente con la palette del sito, mantenendo uno stile distinto dalle altre sezioni.
+- Preparati gli aggiornamenti da riportare in `dati/SCHEMA.md`: tabelle `sedi` ed `eventi`, campi, relazione tra `eventi.sede_id` e `sedi.id` e regole di accesso in sola lettura.
+
+### Verifica
+L’utente ha confermato che le schede delle sedi funzionano dopo l’applicazione dello stile. L’aggiornamento di `dati/SCHEMA.md` e la verifica della versione pubblica su GitHub Pages restano da controllare.

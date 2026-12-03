@@ -431,3 +431,104 @@ h3 {
   margin-top: 1rem;
   color: #657168;
 }
+
+/* I luoghi: schede delle sedi */
+#sedi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.venue-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid #eaded5;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: #fbf4ef;
+  box-shadow: 0 5px 18px rgb(35 70 92 / 8%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.venue-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: #e2622e;
+  content: "";
+}
+
+.venue-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgb(35 70 92 / 14%);
+}
+
+.venue-card h3 {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--colore-primario-scuro);
+  font-size: 1.5rem;
+}
+
+.venue-card > p {
+  margin: 0 0 0.75rem;
+  color: #46564b;
+}
+
+.venue-card > a {
+  display: inline-block;
+  margin: 0.25rem 0 1.25rem;
+  color: #b94b23;
+  font-weight: bold;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.venue-card > a:hover {
+  color: var(--colore-primario-scuro);
+}
+
+.venue-card h4 {
+  width: 100%;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e7cabb;
+  color: var(--colore-primario-scuro);
+  font-family: var(--font-testo);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.venue-card ul {
+  width: 100%;
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.venue-card li {
+  margin: 0.35rem 0;
+  padding-left: 0.15rem;
+}
+
+.venue-card li::marker {
+  color: #e2622e;
+}
+
+.venue-card a:focus-visible {
+  outline: 3px solid var(--colore-primario);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-card {
+    transition: none;
+  }
+
+  .venue-card:hover {
+    transform: none;
+  }
+}

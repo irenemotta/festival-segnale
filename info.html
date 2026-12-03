@@ -4,19 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Info e luoghi — Segnale</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css"
+  >
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html">Festival Segnale<span>Festival di design</span></a>
+      <a class="brand" href="index.html">
+        Festival Segnale<span>Festival di design</span>
+      </a>
+
       <nav aria-label="Navigazione principale">
         <a href="index.html">Home</a>
         <a href="programma.html">Programma</a>
@@ -30,194 +40,157 @@
       <p class="eyebrow">12–13 giugno · Torino · Festival immaginario</p>
       <h1 id="titolo-info">Info e luoghi</h1>
       <p class="lead">Scopri dove si svolgono gli appuntamenti di Segnale.</p>
-      <p class="reading-text">Festival, sedi ed eventi sono inventati per questa esercitazione. Non rappresentano un evento reale.</p>
+      <p class="reading-text">
+        Festival, sedi ed eventi sono inventati per questa esercitazione.
+        Non rappresentano un evento reale.
+      </p>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-luoghi">
       <h2 id="titolo-luoghi">I luoghi</h2>
-      <ul class="venues">
-        <li><strong>Officina Nord:</strong> incontri e progetti condivisi.</li>
-        <li><strong>Spazio Forma:</strong> laboratori e sperimentazioni.</li>
-        <li><strong>Cortile Comune:</strong> mostre e percorsi.</li>
-      </ul>
+
+      <p id="sedi-stato" role="status" aria-live="polite">
+        Caricamento delle sedi…
+      </p>
+
+      <div id="sedi-cards" class="venues"></div>
     </section>
+
     <section class="content-section" aria-labelledby="titolo-galleria">
-  <h2 id="titolo-galleria">Le sedi in fotografia</h2>
-  <div class="swiper luoghi-swiper">
-    <div class="swiper-wrapper">
+      <h2 id="titolo-galleria">Le sedi in fotografia</h2>
 
-      <figure class="swiper-slide">
-<img src="assets/luoghi/mirafiori.jpg" alt="Edificio moderno con struttura in acciaio rossa e grandi vetrate illuminate, al crepuscolo" width="1200" height="675">
-<figcaption>
-<strong>Officina Nord</strong>
-<span>Incontri e progetti condivisi.</span>
-</figcaption>
-</figure>
+      <p id="galleria-stato" role="status" aria-live="polite">
+        Caricamento delle fotografie…
+      </p>
 
-<figure class="swiper-slide">
-<img src="assets/luoghi/sede-centrale.jpg" alt="Edificio chiaro a più piani con file di finestre, alberi spogli davanti e una strada con auto" width="1200" height="675">
-<figcaption>
-<strong>Spazio Forma</strong>
-<span>Laboratori e sperimentazioni.</span>
-</figcaption>
-</figure>
+      <div class="swiper luoghi-swiper">
+        <div class="swiper-wrapper"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </section>
 
-<figure class="swiper-slide">
-<img src="assets/luoghi/politecnico-valentino.jpg" alt="Cortile di un palazzo storico con pavimento in ciottoli a disegni geometrici" width="1200" height="675">
-<figcaption>
-<strong>Cortile Comune</strong>
-<span>Mostre e percorsi.</span>
-</figcaption>
-</figure>
+    <section class="content-section" aria-labelledby="titolo-mappa">
+      <h2 id="titolo-mappa">Dove si svolge il festival</h2>
 
+      <iframe
+        class="mappa-umap"
+        title="Mappa delle tre sedi del festival Segnale a Torino"
+        allowfullscreen
+        allow="geolocation"
+        src="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true">
+      </iframe>
 
-    </div>
-    <div class="swiper-button-prev"></div>
-    <div class="swiper-button-next"></div>
-  </div>
-</section>
-<section class="content-section" aria-labelledby="titolo-mappa">
-<h2 id="titolo-mappa">Dove si svolge il festival</h2>
+      <p>
+        <a href="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true">
+          Visualizza la mappa a schermo intero
+        </a>
+      </p>
+    </section>
 
-<iframe
-  class="mappa-umap"
-  title="Mappa delle tre sedi del festival Segnale a Torino"
-  allowfullscreen
-  allow="geolocation"
-  src="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true">
-</iframe>
+    <section class="content-section meteo-section" aria-labelledby="titolo-meteo">
+      <h2 id="titolo-meteo">Meteo a Torino adesso</h2>
 
-<p>
-  <a href="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true">
-    Visualizza la mappa a schermo intero
-  </a>
-</p>
+      <p class="reading-text">
+        Meteo attuale a Torino; non è una previsione per le date del festival.
+      </p>
 
-<h3>Indirizzi e indicazioni</h3>
-<ul class="sedi-elenco">
-<li>
-<strong>Sede centrale</strong>
-<address>Corso Duca degli Abruzzi 24, Torino</address>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Duca+degli+Abruzzi+24,+Torino" target="_blank" rel="noopener">Indicazioni per la Sede centrale (si apre in una nuova scheda)</a>
-</li>
-<li>
-<strong>Politecnico al Valentino</strong>
-<address>Viale Mattioli 39, Torino</address>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Viale+Mattioli+39,+Torino" target="_blank" rel="noopener">Indicazioni per il Politecnico al Valentino (si apre in una nuova scheda)</a>
-</li>
-<li>
-<strong>Sede di Mirafiori</strong>
-<address>Corso Luigi Settembrini 178, Torino</address>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Luigi+Settembrini+178,+Torino" target="_blank" rel="noopener">Indicazioni per la sede di Mirafiori (si apre in una nuova scheda)</a>
-</li>
-</ul>
-</section>
+      <p id="meteo-stato" role="status" aria-live="polite">
+        Caricamento dei dati meteo…
+      </p>
 
-<section class="content-section meteo-section" aria-labelledby="titolo-meteo">
-  <h2 id="titolo-meteo">Meteo a Torino adesso</h2>
-  <p class="reading-text">
-    Meteo attuale a Torino; non è una previsione per le date del festival.
-  </p>
+      <div id="meteo-dati" hidden>
+        <p>
+          <strong>Temperatura:</strong>
+          <span id="meteo-temperatura"></span>
+        </p>
+        <p>
+          <strong>Vento:</strong>
+          <span id="meteo-vento"></span>
+        </p>
+        <p>
+          <strong>Ora del dato:</strong>
+          <time id="meteo-ora"></time>
+        </p>
+      </div>
 
-  <p id="meteo-stato" role="status" aria-live="polite">
-    Caricamento dei dati meteo…
-  </p>
-
-  <div id="meteo-dati" hidden>
-    <p><strong>Temperatura:</strong> <span id="meteo-temperatura"></span></p>
-    <p><strong>Vento:</strong> <span id="meteo-vento"></span></p>
-    <p><strong>Ora del dato:</strong> <time id="meteo-ora"></time></p>
-  </div>
-
-  <p class="reading-text">
-    Dati meteo:
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>,
-    licenza
-    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
-  </p>
-</section>
-</main>
-
+      <p class="reading-text">
+        Dati meteo:
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">
+          Open-Meteo
+        </a>,
+        licenza
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+          CC BY 4.0
+        </a>.
+      </p>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="container">
       <p>Segnale · Progetto didattico · Festival immaginario</p>
     </div>
   </footer>
-<script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const galleria = document.querySelector(".luoghi-swiper");
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="info.js"></script>
 
-    if (typeof Swiper === "undefined") {
-      console.error("Swiper non è stato caricato.");
-      return;
+  <script>
+    async function caricaMeteo() {
+      const stato = document.querySelector("#meteo-stato");
+      const dati = document.querySelector("#meteo-dati");
+
+      const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=45.0703" +
+        "&longitude=7.6869" +
+        "&current=temperature_2m,wind_speed_10m" +
+        "&timezone=Europe%2FRome";
+
+      try {
+        const risposta = await fetch(url);
+
+        if (!risposta.ok) {
+          throw new Error(`Errore HTTP ${risposta.status}`);
+        }
+
+        const meteo = await risposta.json();
+        const attuale = meteo.current;
+        const unita = meteo.current_units;
+
+        if (
+          !attuale ||
+          attuale.temperature_2m == null ||
+          attuale.wind_speed_10m == null ||
+          !attuale.time
+        ) {
+          throw new Error("Dati meteo incompleti");
+        }
+
+        document.querySelector("#meteo-temperatura").textContent =
+          `${attuale.temperature_2m} ${unita.temperature_2m}`;
+
+        document.querySelector("#meteo-vento").textContent =
+          `${attuale.wind_speed_10m} ${unita.wind_speed_10m}`;
+
+        const ora = document.querySelector("#meteo-ora");
+        ora.dateTime = attuale.time;
+        ora.textContent =
+          attuale.time.replace("T", " ") + " (ora di Torino)";
+
+        stato.hidden = true;
+        dati.hidden = false;
+      } catch (errore) {
+        console.error("Errore nel caricamento del meteo:", errore);
+        stato.textContent =
+          "I dati meteo non sono al momento disponibili. " +
+          "Il resto della pagina è consultabile normalmente.";
+      }
     }
 
-    new Swiper(galleria, {
-      slidesPerView: 1,
-      navigation: {
-        nextEl: galleria.querySelector(".swiper-button-next"),
-        prevEl: galleria.querySelector(".swiper-button-prev")
-      }
-    });
-  });
-</script>
-
-<script>
-  async function caricaMeteo() {
-    const stato = document.querySelector("#meteo-stato");
-    const dati = document.querySelector("#meteo-dati");
-
-    const url =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=45.0703" +
-      "&longitude=7.6869" +
-      "&current=temperature_2m,wind_speed_10m" +
-      "&timezone=Europe%2FRome";
-
-    try {
-      const risposta = await fetch(url);
-
-      if (!risposta.ok) {
-        throw new Error(`Errore HTTP ${risposta.status}`);
-      }
-
-      const meteo = await risposta.json();
-      const attuale = meteo.current;
-      const unita = meteo.current_units;
-
-      if (
-        !attuale ||
-        attuale.temperature_2m == null ||
-        attuale.wind_speed_10m == null ||
-        !attuale.time
-      ) {
-        throw new Error("Dati meteo incompleti");
-      }
-
-      document.querySelector("#meteo-temperatura").textContent =
-        `${attuale.temperature_2m} ${unita.temperature_2m}`;
-
-      document.querySelector("#meteo-vento").textContent =
-        `${attuale.wind_speed_10m} ${unita.wind_speed_10m}`;
-
-      const ora = document.querySelector("#meteo-ora");
-      ora.dateTime = attuale.time;
-      ora.textContent = attuale.time.replace("T", " ") + " (ora di Torino)";
-
-      stato.hidden = true;
-      dati.hidden = false;
-    } catch (errore) {
-      console.error("Errore nel caricamento del meteo:", errore);
-      stato.textContent =
-        "I dati meteo non sono al momento disponibili. Il resto della pagina è consultabile normalmente.";
-    }
-  }
-
-  caricaMeteo();
-</script>
-
+    caricaMeteo();
+  </script>
 </body>
 </html>

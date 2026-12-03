@@ -83,3 +83,38 @@ erDiagram
         string immagine\_alt
         string sede\_id FK
     }
+
+## Dove sono i dati
+
+I dati di eventi e sedi sono archiviati nel progetto Supabase e si aggiornano
+dal pannello, senza modificare il codice o fare un commit.
+
+### Tabella `sedi`
+
+Contiene una riga per ogni sede.
+
+- `id`: numero intero, chiave primaria.
+- `luogo`: testo, nome della sede mostrato nel sito.
+- `indirizzo`: testo.
+- `immagine`: testo, URL della fotografia.
+- `immagine_alt`: testo, descrizione alternativa della fotografia.
+- `latitudine`: numero decimale.
+- `longitudine`: numero decimale.
+- Gli eventuali altri campi già presenti nella tabella sono descritti nella
+  scheda dati del progetto.
+
+### Tabella `eventi`
+
+Contiene una riga per ogni evento.
+
+- `id`: numero intero, chiave primaria.
+- `titolo`, `data`, `orario`, `categoria`: testo.
+- `sede_id`: numero intero; chiave esterna che fa riferimento a `sedi.id`.
+- Gli altri campi della tabella mantengono i nomi e i tipi definiti nei dati
+  del progetto.
+
+### Accesso
+
+La Row Level Security è attiva. Gli utenti anonimi possono leggere i dati,
+ma non inserirli, modificarli o cancellarli. Le modifiche si fanno dal
+pannello di Supabase.
